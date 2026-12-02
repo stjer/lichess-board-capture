@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAy631p+grbBb+Ij//SrMMt2TpHFW0HwQu41m/mQTXs7jHdClSvnTo9bUVeyb//w0vpN6O769e+D3TVo745E5Vy259dVXLFBLmPD4qnWWGBSCMQLuBqJ8lmWsTho7o2Dyv0ZXmsxrP92zYhUsr1/6WWJUjLdO0w+dkqVMVvrY+H3L2jZE6wRKHgm4DdwLl+mGISwZwNUyiSBKgy1iyEo1uvFr1ClMveUpZIsrqAbZMG3kHHvGbO1e/060/MfaZ0xxrMhV0oIHfOVQ+2z6rb964ic41E3tBmhhXnq1CuuZun9n58J3S6RQhoEBK4AqMXd5lnmmWuPvwwElOovrR+6UfWQIDAQAB",
+  "name": "Lichess Board Capture",
+  "version": "1.3.0",
+  "description": "Lichess 분석판(화살표/원 포함)을 이미지로 복사하거나 PNG로 저장합니다.",
+  "permissions": [
+    "clipboardWrite",
+    "scripting",
+    "activeTab",
+    "storage",
+    "declarativeContent"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://lichess.org/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "분석판 이미지 복사 (Alt+Shift+C) — lichess.org 전용",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "commands": {
+    "copy-board": {
+      "suggested_key": {
+        "default": "Alt+Shift+C"
+      },
+      "description": "체스판 이미지를 클립보드에 복사"
+    },
+    "save-board": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "체스판 이미지를 PNG로 저장"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}

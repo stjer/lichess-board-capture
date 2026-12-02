@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Lichess Board Capture 설정</title>
+<meta name="color-scheme" content="light dark">
+<style>
+  body { font: 14px/1.5 system-ui, sans-serif; max-width: 460px; margin: 24px auto; padding: 0 16px; }
+  h1 { font-size: 18px; margin: 0 0 16px; }
+  fieldset { border: 1px solid #8886; border-radius: 8px; margin: 0 0 16px; padding: 10px 14px; }
+  legend { font-weight: 600; padding: 0 6px; }
+  label { display: block; padding: 4px 0; cursor: pointer; }
+  .hint { color: #888; font-size: 12px; margin-top: 4px; }
+  #status { color: #2e7d32; height: 20px; }
+</style>
+</head>
+<body>
+  <h1>Lichess Board Capture 설정</h1>
+
+  <fieldset>
+    <legend>버튼 위치</legend>
+    <label><input type="radio" name="position" value="left"> 좌하단</label>
+    <label><input type="radio" name="position" value="right"> 우하단</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>표시할 버튼</legend>
+    <label><input type="checkbox" id="showCopy"> 📋 복사 버튼</label>
+    <label><input type="checkbox" id="showSave"> 💾 저장 버튼</label>
+    <div class="hint">단축키(Alt+Shift+C / Alt+Shift+S)와 툴바 아이콘은 이 설정과 무관하게 동작해요.<br>
+    단축키 변경: chrome://extensions/shortcuts</div>
+  </fieldset>
+
+  <div id="status"></div>
+  <script src="options.js"></script>
+</body>
+</html>
